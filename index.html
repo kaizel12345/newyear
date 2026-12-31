@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy New Year 2027</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <canvas id="fireworks" aria-label="Animasi kembang api"></canvas>
+    <div id="photoRain" aria-hidden="true"></div>
+    <div id="wishRain" aria-hidden="true"></div>
+
+    <main class="celebration" aria-live="polite">
+      <div class="year-kicker">HAPPY NEW YEAR</div>
+      <h1 class="new-year" data-text="2027">
+        <span>2</span><span>0</span><span>2</span><span>7</span>
+      </h1>
+      <div class="main-actions">
+        <button type="button" id="photoButton">Put Photo</button>
+        <button type="button" id="wishButton">Make a Wish</button>
+        <button type="button" id="trackingButton"><span id="trackingStatusDot"></span> Tracking 3D</button>
+      </div>
+      <video id="trackingVideo" autoplay muted playsinline hidden></video>
+      <input id="photoInput" type="file" accept="image/*" multiple hidden />
+      <p id="saveStatus" role="status"></p>
+
+      <button id="celebrateButton" type="button">Nyalakan Lagi</button>
+    </main>
+
+    <dialog id="wishDialog">
+      <form class="wish-form" id="wishForm" method="dialog">
+        <h2>Make a Wish</h2>
+        <textarea id="wishInput" name="wish" maxlength="180" rows="4" placeholder="Tulis wish Anda..." required></textarea>
+        <div class="dialog-actions">
+          <button type="button" id="closeWishButton">Batal</button>
+          <button type="submit">Wish!</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div class="countdown" id="countdown" aria-hidden="true">
+      <span id="countdownText">3</span>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

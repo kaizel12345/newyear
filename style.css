@@ -1,0 +1,521 @@
+@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;700&display=swap");
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  overflow: hidden;
+  font-family: "Montserrat", Arial, sans-serif;
+  color: #fff;
+  background:
+    radial-gradient(circle at 50% 100%, rgba(39, 57, 122, 0.42), transparent 35%),
+    linear-gradient(180deg, #050713 0%, #090a20 55%, #11102b 100%);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  background-image:
+    radial-gradient(circle, #fff 0 1px, transparent 1.5px),
+    radial-gradient(circle, #9bdcff 0 1px, transparent 1.5px);
+  background-size: 83px 83px, 127px 127px;
+  background-position: 20px 18px, 50px 70px;
+}
+
+#fireworks {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.celebration {
+  position: relative;
+  z-index: 3;
+  min-height: 100vh;
+  max-height: 100vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+  perspective: 800px;
+  opacity: 0;
+  transform: scale(0.88);
+  transition: opacity 1.2s ease, transform 1.2s cubic-bezier(.2,.75,.2,1);
+}
+
+.celebration.visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.year-kicker {
+  margin-bottom: 4px;
+  font-size: clamp(1rem, 2.5vw, 1.55rem);
+  letter-spacing: 0.48em;
+  text-indent: 0.48em;
+  color: #ffdca6;
+  text-shadow: 0 0 18px rgba(255, 188, 91, 0.65);
+  transform: translateZ(20px);
+}
+
+.new-year {
+  display: flex;
+  margin: 0;
+  font-family: "Bebas Neue", Impact, sans-serif;
+  font-size: clamp(7rem, 24vw, 16rem);
+  font-weight: 400;
+  line-height: 0.82;
+  letter-spacing: -0.025em;
+  filter: drop-shadow(0 18px 20px rgba(0, 0, 0, 0.48));
+  transform-style: preserve-3d;
+  animation: titleFloat 4s ease-in-out infinite;
+}
+
+.new-year span {
+  display: inline-block;
+  color: transparent;
+  background: linear-gradient(145deg, #fff7dc 12%, #ffd36a 38%, #fff 48%, #f6a62c 68%, #fff1ba 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-stroke: 1px rgba(255, 241, 189, 0.45);
+  text-shadow:
+    1px 2px 0 #b86d20,
+    2px 4px 0 #8e4c1c,
+    4px 8px 15px rgba(0, 0, 0, 0.55),
+    0 0 28px rgba(255, 199, 79, 0.18);
+}
+
+.new-year span:nth-child(odd) {
+  transform: translateZ(38px) rotateY(-5deg);
+}
+
+.new-year span:nth-child(even) {
+  transform: translateZ(20px) translateY(5px) rotateY(5deg);
+}
+
+.wish {
+  max-width: 620px;
+  margin: 18px 0 12px;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: clamp(0.78rem, 1.8vw, 1rem);
+  letter-spacing: 0.08em;
+}
+
+.main-actions,
+.dialog-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 8px 0;
+}
+
+.main-actions button {
+  min-width: 150px;
+  border-radius: 999px;
+}
+
+#saveStatus {
+  min-height: 18px;
+  margin: 4px 0 8px;
+  color: #79e6a6;
+  font-size: 0.68rem;
+}
+
+#wishDialog {
+  width: min(440px, calc(100vw - 32px));
+  border: 1px solid rgba(255, 230, 166, 0.35);
+  border-radius: 18px;
+  padding: 18px;
+  color: #fff;
+  background: rgba(8, 10, 32, 0.96);
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.55);
+}
+
+#wishDialog::backdrop {
+  background: rgba(3, 4, 16, 0.72);
+  backdrop-filter: blur(6px);
+}
+
+.wish-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.wish-form h2 {
+  margin: 0;
+  color: #ffdca6;
+  text-align: center;
+  letter-spacing: 0.08em;
+}
+
+.wish-form textarea {
+  width: 100%;
+  border: 1px solid rgba(255, 230, 166, 0.28);
+  border-radius: 12px;
+  padding: 12px;
+  resize: none;
+  outline: none;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+  font-family: inherit;
+}
+
+.dialog-actions {
+  margin: 0;
+}
+
+.wish-panel {
+  display: grid;
+  grid-template-columns: 150px minmax(280px, 430px);
+  gap: 16px;
+  width: min(620px, calc(100vw - 32px));
+  margin: 4px 0 14px;
+  padding: 14px;
+  border: 1px solid rgba(255, 230, 166, 0.18);
+  border-radius: 18px;
+  background: rgba(7, 9, 28, 0.58);
+  backdrop-filter: blur(12px);
+  text-align: left;
+}
+
+.camera-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.photo-frame {
+  position: relative;
+  width: 132px;
+  height: 132px;
+  overflow: hidden;
+  border: 2px solid rgba(255, 220, 150, 0.78);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 0 25px rgba(255, 190, 82, 0.15);
+}
+
+.photo-frame img,
+.photo-frame video,
+.photo-frame canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+}
+
+.photo-frame img {
+  transform: none;
+}
+
+#photoRain {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  overflow: hidden;
+  pointer-events: none;
+  perspective: 800px;
+}
+
+#wishRain {
+  position: fixed;
+  inset: 0;
+  z-index: 6;
+  overflow: hidden;
+  pointer-events: none;
+  perspective: 800px;
+}
+
+#trackingVideo {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+#trackingStatusDot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 5px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.38);
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.25);
+}
+
+#trackingStatusDot.active {
+  background: #79e6a6;
+  box-shadow: 0 0 10px rgba(121, 230, 166, 0.85);
+}
+
+.rain-wish {
+  position: absolute;
+  top: -100px;
+  max-width: 260px;
+  border: 1px solid rgba(255, 230, 166, 0.42);
+  border-radius: 999px;
+  padding: 9px 14px;
+  color: #fff8d9;
+  background: rgba(8, 10, 32, 0.72);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), 0 0 14px rgba(255, 196, 91, 0.18);
+  font-size: var(--wish-size, 0.82rem);
+  text-align: center;
+  backdrop-filter: blur(8px);
+  will-change: transform;
+  animation: wishRainFall var(--wish-duration, 10s) linear var(--wish-delay, 0s) infinite;
+}
+
+@keyframes wishRainFall {
+  0% {
+    transform: translate3d(0, -120px, -180px) rotateZ(var(--wish-spin, 0deg));
+  }
+  50% {
+    transform: translate3d(var(--wish-sway, 50px), 55vh, 100px) rotateZ(calc(var(--wish-spin, 0deg) * -1));
+  }
+  100% {
+    transform: translate3d(calc(var(--wish-sway, 50px) * -0.5), 115vh, -60px) rotateZ(var(--wish-spin, 0deg));
+  }
+}
+
+.rain-photo {
+  position: absolute;
+  top: -180px;
+  width: var(--rain-size, 90px);
+  height: var(--rain-size, 90px);
+  object-fit: cover;
+  border: 3px solid rgba(255, 237, 190, 0.92);
+  border-radius: 14px;
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.48),
+    0 0 18px rgba(255, 195, 91, 0.22);
+  transform-style: preserve-3d;
+  will-change: transform;
+  animation: photoRainFall var(--rain-duration, 10s) linear var(--rain-delay, 0s) infinite;
+}
+
+@keyframes photoRainFall {
+  0% {
+    transform:
+      translate3d(0, -180px, -180px)
+      rotateX(12deg)
+      rotateZ(var(--rain-spin, 0deg));
+  }
+  45% {
+    transform:
+      translate3d(var(--rain-sway, 40px), 55vh, 120px)
+      rotateX(-8deg)
+      rotateZ(calc(var(--rain-spin, 0deg) * -1));
+  }
+  100% {
+    transform:
+      translate3d(calc(var(--rain-sway, 40px) * -0.45), 115vh, -80px)
+      rotateX(18deg)
+      rotateZ(var(--rain-spin, 0deg));
+  }
+}
+
+#photoPlaceholder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: rgba(255, 255, 255, 0.58);
+  font-size: 0.75rem;
+}
+
+.camera-actions,
+.form-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.small-button,
+.file-button {
+  padding: 7px 9px;
+  font-size: 0.62rem;
+  text-align: center;
+}
+
+.file-button {
+  border: 1px solid rgba(255, 230, 166, 0.55);
+  border-radius: 999px;
+  color: #fff3cf;
+  background: rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+}
+
+.wish-form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.wish-form label {
+  color: #ffdca6;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.wish-form input,
+.wish-form textarea {
+  width: 100%;
+  border: 1px solid rgba(255, 230, 166, 0.22);
+  border-radius: 9px;
+  padding: 9px 10px;
+  outline: none;
+  resize: none;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.07);
+  font-family: inherit;
+}
+
+.wish-form input:focus,
+.wish-form textarea:focus {
+  border-color: rgba(255, 211, 106, 0.75);
+  box-shadow: 0 0 12px rgba(255, 190, 82, 0.12);
+}
+
+#saveStatus {
+  min-height: 16px;
+  margin: 0;
+  color: #79e6a6;
+  font-size: 0.68rem;
+}
+
+.form-actions {
+  justify-content: flex-start;
+}
+
+.form-actions button {
+  padding: 8px 12px;
+  font-size: 0.64rem;
+}
+
+button {
+  position: relative;
+  z-index: 4;
+  border: 1px solid rgba(255, 230, 166, 0.55);
+  border-radius: 999px;
+  padding: 11px 20px;
+  color: #fff3cf;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(8px);
+  font-family: inherit;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: 180ms ease;
+}
+
+button:hover {
+  background: rgba(255, 213, 112, 0.18);
+  box-shadow: 0 0 25px rgba(255, 190, 82, 0.25);
+  transform: translateY(-2px);
+}
+
+.countdown {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(20, 22, 54, 0.2), rgba(5, 7, 19, 0.78));
+  transition: opacity 0.5s ease;
+}
+
+.countdown.done {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.countdown span {
+  font-family: "Bebas Neue", Impact, sans-serif;
+  font-size: clamp(9rem, 35vw, 22rem);
+  line-height: 1;
+  color: #fff3be;
+  text-shadow:
+    0 10px 0 #c77b29,
+    0 25px 50px rgba(255, 174, 57, 0.4);
+  animation: countPop 1s ease-out infinite;
+}
+
+@keyframes countPop {
+  0% { opacity: 0; transform: scale(1.8); }
+  20% { opacity: 1; transform: scale(1); }
+  75% { opacity: 1; transform: scale(0.92); }
+  100% { opacity: 0; transform: scale(0.75); }
+}
+
+@keyframes titleFloat {
+  0%, 100% {
+    transform: rotateX(calc(2deg + var(--track-y, 0deg))) rotateY(calc(-2deg + var(--track-x, 0deg))) translateY(0);
+  }
+  50% {
+    transform: rotateX(calc(-2deg + var(--track-y, 0deg))) rotateY(calc(3deg + var(--track-x, 0deg))) translateY(-8px);
+  }
+}
+
+@media (max-width: 600px) {
+  .year-kicker {
+    letter-spacing: 0.32em;
+    text-indent: 0.32em;
+  }
+
+  .wish {
+    max-width: 340px;
+  }
+
+  .wish-panel {
+    grid-template-columns: 112px minmax(0, 1fr);
+    width: calc(100vw - 20px);
+    gap: 8px;
+    padding: 9px;
+  }
+
+  .photo-frame {
+    width: 96px;
+    height: 96px;
+  }
+
+  .camera-actions {
+    flex-direction: column;
+  }
+
+  .new-year {
+    font-size: clamp(5.8rem, 27vw, 9rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .celebration,
+  .new-year,
+  .countdown span {
+    animation: none;
+  }
+}
